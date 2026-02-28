@@ -96,7 +96,98 @@ git clone https://github.com/用户名/仓库名.git
 | 代码同步 | ✅ 支持 pull/push | ❌ 不支持 |
 | 权限要求 | 需要仓库访问权限 | 无需权限 |
 
-> 💡 如果是他人的开源项目，提交修改前需要先 **Fork** 到自己的账号下
+VB|> 💡 如果是他人的开源项目，提交修改前需要先 **Fork** 到自己的账号下
+VB|
+VB|---
+VB|
+VB|### 方式三：参与开源项目（Fork + PR 完整流程）
+VB|
+VB|**核心概念**：开源项目不能直接推送，需要先 Fork 到自己的账号下，修改后再提交 Pull Request（PR）
+VB|
+VB|**操作步骤**：
+VB|
+VB|#### 第一步：Fork 项目到自己的账号
+VB|
+VB|1. 打开目标开源项目主页（如 `https://github.com/vuejs/core`）
+VB|2. 点击页面右上角 **Fork** 按钮
+VB|3. 选择自己的账号，等待 Fork 完成
+VB|4. Fork 后你会拥有自己的副本：`https://github.com/你的用户名/core`
+VB|
+VB|#### 第二步：克隆 Fork 的项目到本地
+VB|
+VB|```bash
+VB|# 克隆你 Fork 的项目（用自己的用户名）
+VB|git clone https://github.com/你的用户名/仓库名.git
+VB|
+VB|# 进入项目目录
+VB|cd 仓库名
+VB|```
+VB|
+VB|#### 第三步：关联原项目（保持同步更新）
+VB|
+VB|```bash
+VB|# 添加原项目为上游远程仓库（upstream）
+VB|git remote add upstream https://github.com/原项目作者/仓库名.git
+VB|
+VB|# 查看远程仓库配置
+VB|git remote -v
+VB|# 输出示例：
+VB|# origin    https://github.com/你的用户名/仓库名.git (fetch)
+VB|# origin    https://github.com/你的用户名/仓库名.git (push)
+VB|# upstream  https://github.com/原项目作者/仓库名.git (fetch)
+VB|# upstream  https://github.com/原项目作者/仓库名.git (push)
+VB|```
+VB|
+VB|#### 第四步：创建分支并开发
+VB|
+VB|```bash
+VB|# 1. 切换到主分支
+VB|git checkout main
+VB|
+VB|# 2. 拉取原项目最新代码
+VB|git fetch upstream
+VB|git pull upstream main
+VB|
+VB|# 3. 创建开发分支
+VB|git checkout -b fix/bug修复 -b feature/新功能
+VB|
+VB|# 4. 编写代码...
+VB|
+VB|# 5. 提交修改
+VB|git add .
+VB|git commit -m "修复XXX问题"
+VB|```
+VB|
+VB|#### 第五步：推送并创建 PR
+VB|
+VB|```bash
+VB|# 1. 推送到自己的远程仓库
+VB|git push -u origin 你的分支名
+VB|
+VB|# 2. 打开 GitHub 你 Fork 的项目页面
+VB|# 3. GitHub 会自动提示 "Compare & pull request"
+VB|# 4. 点击创建 PR
+VB|# 5. 填写 PR 描述，说明修改内容
+VB|# 6. 提交等待审核
+VB|```
+VB|
+VB|#### 第六步：保持 Fork 与原项目同步
+VB|
+VB|```bash
+VB|# 定期同步最新代码
+VB|git fetch upstream
+VB|git checkout main
+VB|git pull upstream main
+VB|git push origin main
+VB|```
+VB|
+VB|> 💡 **提示**：参与开源项目时，建议：
+VB|- 仔细阅读项目的 **CONTRIBUTING.md** 贡献指南
+VB|- 遵守项目的代码规范
+VB|- 提交有意义的修改，不要提交无用的改动
+VB|- PR 描述要清晰说明解决的问题
+VB|
+VB|---
 
 ---
 
